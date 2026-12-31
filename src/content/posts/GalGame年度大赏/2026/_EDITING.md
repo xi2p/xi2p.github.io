@@ -6,7 +6,9 @@
 2026/
 ├── index.md       文章元数据、全部可见文字、页面结构和配图引用
 ├── style.css      颜色、字体、布局、手机适配
-├── cover.webp     封面
+├── cover.svg      可编辑封面源文件（文字、图片、裁切框分层）
+├── cover.webp     网页使用的封面导出图
+├── _export-cover.mjs  将 SVG 导出为 WebP
 ├── images/        本篇使用的全部作品配图
 ├── _EDITING.md    本说明，不会作为文章发布
 └── _verify.mjs    本篇的内容完整性检查，不会作为文章发布
@@ -41,6 +43,20 @@
 换图可以替换图片文件，或修改 `src`。如果新图片尺寸不同，也应更新图片标签的 `width` 和 `height`。修改封面时，文件顶部的 `image` 字段与封面 `<img>` 的 `src` 要对应；首页分类封面配置在 `src/content/categories/galgame-awards.md`。
 
 站点的通用资源加载器会把这些相对路径转换成可发布的资源地址，并将 CSS 链接放进网页头部。目录中的 CSS 和图片都会随构建发布；不要编辑 `dist/` 里的生成文件。
+
+## 编辑封面
+
+封面的可编辑源文件是同目录的 `cover.svg`。背景、五张作品原图、矩形裁切框、分隔线、标题和年份都有独立对象，图层也已命名；图片以内嵌 PNG 保存，打开 SVG 不需要另找素材。文字保留为文字对象，没有转成轮廓。没有使用图片生成模型。
+
+用 SVG 编辑器打开 `cover.svg`，可选择文字修改内容，也可移动、缩放图片或调整裁切框。字体使用 Windows 常见的宋体（SimSun）、Times New Roman 和 Arial；如果编辑设备缺少字体，在编辑器中选择相应的本地字体后再导出。
+
+网页使用的是 `cover.webp`。修改并保存 SVG 后，在项目根目录用项目的 Node 环境运行：
+
+```powershell
+node "src/content/posts/GalGame年度大赏/2026/_export-cover.mjs"
+```
+
+脚本只把当前 SVG 导出成 1920 × 1080 的 WebP，不会重新生成布局或覆盖 SVG。也可以在图片编辑器里导出同名 WebP；保持尺寸不变即可。文章封面与首页分类封面都会使用更新后的 `cover.webp`。
 
 ## 改布局、奖项数量或记录列表
 

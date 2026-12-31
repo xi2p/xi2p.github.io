@@ -15,13 +15,13 @@ presentation: custom
   <!-- 封面、文章标题和署名 -->
   <header class="annual-hero">
     <div class="annual-issue">
-      <span>XI2P'S PERSONAL SELECTION</span>
+      <span>GALGAME / YEARBOOK</span>
       <span>YEAR IN REVIEW / 2026</span>
     </div>
     <div class="annual-cover overflow-hidden relative">
       <div class="transition absolute inset-0 dark:bg-black/10 bg-opacity-50 pointer-events-none">
       </div>
-      <img src="./cover.webp" alt="2026个人向GalGame年度大赏：苍彼、真白、anemoi、巧克甜恋与 Amazing Grace 的拼贴封面" style="object-position: center" loading="lazy" decoding="async" fetchpriority="auto" width="1672" height="941" class="w-full h-full object-cover">
+      <img src="./cover.webp" alt="2026 GalGame 年度大赏：既有作品配图与可编辑矢量文字的矩形拼贴封面" style="object-position: center" loading="lazy" decoding="async" fetchpriority="auto" width="1920" height="1080" class="w-full h-full object-cover">
     </div>
     <div class="annual-title-row">
       <div>
