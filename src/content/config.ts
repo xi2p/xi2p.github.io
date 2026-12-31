@@ -12,6 +12,7 @@ const postsCollection = defineCollection({
 		category: z.string().optional().nullable().default(""),
 		lang: z.string().optional().default(""),
 		pdf: z.string().optional(),
+		presentation: z.enum(["default", "annual-awards"]).default("default"),
 
 		/* For internal use */
 		prevTitle: z.string().default(""),

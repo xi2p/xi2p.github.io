@@ -1,0 +1,173 @@
+/* The feature lives inside the normal Swup main container. :has keeps its
+   full-width presentation correct when arriving from or leaving another post. */
+body:has(.annual-awards) #sidebar,
+body:has(.annual-awards) #banner-wrapper,
+body:has(.annual-awards) #toc-wrapper { display: none; }
+body:has(.annual-awards) #top-row { height: 5.6rem !important; }
+body:has(.annual-awards) .main-panel { top: 6.2rem !important; }
+body:has(.annual-awards) #swup-container { grid-column: 1 / -1; overflow: visible; }
+body:has(.annual-awards) #content-wrapper { animation: none; opacity: 1; transform: none; }
+body:has(.annual-awards) #main-grid { transform: none !important; }
+
+.annual-awards {
+    --annual-ink: #18333b;
+    --annual-muted: #627171;
+    --annual-paper: #f6f3ec;
+    --annual-gold: #aa8550;
+    --annual-line: #dcd8cc;
+    background: var(--annual-paper);
+    color: var(--annual-ink);
+    border-radius: 1.4rem;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 18px 70px #172d3510;
+    font-family: "Roboto", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 1rem;
+}
+.annual-awards *, .annual-awards *::before, .annual-awards *::after { box-sizing: border-box; }
+.annual-awards h1, .annual-awards h2, .annual-awards h3, .annual-awards p, .annual-awards figure { margin: 0; }
+.annual-awards h1, .annual-awards h2 { font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif; text-wrap: balance; }
+.annual-awards a { text-decoration: none; color: inherit; }
+.annual-awards a:focus-visible { outline: 3px solid var(--annual-gold); outline-offset: 5px; border-radius: 3px; }
+.annual-awards section[id] { scroll-margin-top: 2rem; }
+.annual-inner { padding-inline: clamp(1.4rem, 5.2vw, 4.3rem); }
+.annual-hero { background: #112c34; color: #f8efd9; }
+.annual-issue { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 2rem; font-size: .64rem; letter-spacing: .18em; color: #d3c4a8; border-bottom: 1px solid #d3c4a82c; }
+.annual-cover { width: 100%; }
+.annual-cover img { width: 100%; height: auto; display: block; }
+.annual-title-row { padding: 2rem clamp(1.4rem, 4vw, 3rem) 2.3rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.annual-kicker { color: #cdbb97; letter-spacing: .12em; font-size: .8rem; margin-bottom: .7rem !important; }
+.annual-title-row h1 { font-size: clamp(1.55rem, 3.5vw, 2.65rem); line-height: 1.55; font-weight: 600; }
+.annual-byline { display: flex; flex-direction: column; gap: .65rem; flex-shrink: 0; font-size: .72rem; color: #c3c8c3; text-align: right; letter-spacing: .08em; padding-bottom: .3rem; }
+.annual-nav { display: flex; flex-wrap: wrap; gap: 0; padding: .65rem 1.25rem; border-bottom: 1px solid var(--annual-line); background: #eeece3; }
+.annual-nav a { display: inline-flex; align-items: center; gap: .45rem; padding: .65rem .85rem; font-size: .74rem; color: #425252; border-radius: .35rem; }
+.annual-nav a span { color: var(--annual-gold); font-size: .64rem; }
+.annual-nav a:hover { background: #e3e1d6; color: #102d35; }
+.annual-intro { display: grid; grid-template-columns: .85fr 1.5fr; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.6rem, 6vw, 5rem); }
+.annual-small { font-size: .65rem; font-weight: 500; letter-spacing: .18em; color: var(--annual-gold); }
+.annual-editor-note h2 { margin-top: 1.15rem; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 500; line-height: 1.6; }
+.annual-stat { display: flex; gap: 1rem; margin-top: 2rem; align-items: center; }
+.annual-stat strong { font-family: Georgia, serif; font-size: 4rem; font-weight: 400; line-height: 1; color: var(--annual-gold); }
+.annual-stat span { font-size: .75rem; line-height: 1.9; color: var(--annual-muted); }
+.annual-prose { font-size: .95rem; line-height: 2.05; color: #4a5552; overflow-wrap: anywhere; }
+.annual-prose p + p { margin-top: 1.1rem; }
+.annual-prose strong { color: var(--annual-ink); font-weight: 600; background: linear-gradient(transparent 72%, #c8b28535 0); }
+.annual-prose a { color: #365b63; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #a0aaa1; text-decoration-thickness: 1px; }
+.annual-prose a:hover { color: #9b7441; text-decoration-color: currentColor; }
+.annual-prose p:last-child:has(a) { margin-top: 1.6rem; font-size: .8rem; }
+.annual-award-list { padding: 0 clamp(1rem, 3vw, 2.7rem); }
+.annual-award { display: grid; grid-template-columns: 44% minmax(0, 1fr); background: #fffdf7; border: 1px solid var(--annual-line); margin-bottom: 2rem; overflow: hidden; border-radius: .45rem; }
+.annual-award-visual { position: relative; min-height: 100%; overflow: hidden; background: #d9e0dc; }
+.annual-art { position: absolute; inset: 0; height: 100%; width: 100%; }
+.annual-art img { transition: transform .8s ease; }
+.annual-award-visual:hover .annual-art img { transform: scale(1.035); }
+.annual-award-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1431390b 45%, #0a252cbb); pointer-events: none; }
+.annual-visual-caption { position: absolute; z-index: 2; bottom: 1.6rem; left: 1.5rem; right: 1.5rem; color: #fff5df; font-size: .56rem; letter-spacing: .15em; display: flex; flex-direction: column; gap: .5rem; }
+.annual-visual-caption span:last-child { color: #eee6d2ae; }
+.annual-award-number { position: absolute; z-index: 2; top: .25rem; left: 1.2rem; color: #fff4dc9c; font-family: Georgia, serif; font-style: italic; font-size: 5.5rem; line-height: 1.2; text-shadow: 0 2px 20px #112d3540; }
+.annual-award-copy { padding: clamp(1.8rem, 3.5vw, 3rem); }
+.annual-award-label { display: flex; align-items: center; gap: .6rem; color: #87673b; font-size: .83rem; letter-spacing: .14em; }
+.annual-star { font-size: 1.2rem; line-height: 1; color: #b89660; }
+.annual-award-copy h2 { font-size: clamp(1.55rem, 2.9vw, 2.4rem); line-height: 1.45; font-weight: 600; margin-top: 1rem; overflow-wrap: anywhere; }
+.annual-award-subtitle { margin-top: .8rem !important; color: #788079; font-size: .8rem; line-height: 1.8; }
+.annual-award-copy .annual-prose { margin-top: 1.75rem; }
+.award-reverse { grid-template-columns: minmax(0, 1fr) 44%; }
+.award-reverse .annual-award-visual { grid-column: 2; grid-row: 1; }
+.award-reverse .annual-award-copy { grid-column: 1; grid-row: 1; }
+.award-feature { background: #17333b; border-color: #17333b; }
+.award-feature .annual-award-copy { padding-block: 2.8rem; }
+.award-feature .annual-award-copy h2 { color: #f4ebd5; }
+.award-feature .annual-prose { color: #d1d7cd; }
+.award-feature .annual-prose strong { color: #f6e9c8; background: linear-gradient(transparent 72%, #c6a96728 0); }
+.award-feature .annual-award-label { color: #d1b37a; }
+.award-feature .annual-award-subtitle { color: #a5b7b3; }
+.award-feature .annual-prose a { color: #dfc697; text-decoration-color: #958465; }
+.award-feature .annual-award-visual { min-height: 36rem; }
+.award-feature .annual-art img { object-position: 45% center !important; }
+.award-character .annual-award-visual { min-height: 35rem; }
+.award-music .annual-award-copy { background: #edf2ee; }
+.award-story .annual-award-copy { background: #f6f0e8; }
+.award-artwork .annual-award-copy { background: #edf2f2; }
+.annual-reflection { display: grid; grid-template-columns: .85fr 1.5fr; gap: clamp(2rem, 5vw, 5rem); padding-block: 3rem 4rem; }
+.annual-reflection h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.7; font-weight: 500; margin-top: 1rem; }
+.annual-library { background: #e9ede5; border-top: 1px solid #d6ddd0; padding-block: 3.2rem 3.6rem; }
+.annual-section-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; margin-bottom: 2rem; }
+.annual-section-heading h2 { font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: .8rem; }
+.annual-section-heading > span { color: #6d776d; font-size: .72rem; }
+.annual-library-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+.annual-library-card { display: flex; flex-direction: column; background: #f8f8f1; border: 1px solid #d7ded2; border-radius: .3rem; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.annual-library-card:hover { transform: translateY(-4px); box-shadow: 0 12px 25px #19352b16; }
+.annual-library-image { position: relative; aspect-ratio: 16/10; background: #cdd7ce; overflow: hidden; }
+.annual-shelf-image { width: 100%; height: 100%; }
+.annual-library-image time { position: absolute; left: .65rem; bottom: .65rem; background: #19343bd9; color: #f1e9d2; padding: .25rem .45rem; border-radius: .15rem; font-size: .62rem; letter-spacing: .08em; }
+.annual-library-text { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+.annual-library-text h3 { font-size: .84rem; font-weight: 600; line-height: 1.65; color: #233a36; }
+.annual-library-text p { font-size: .73rem; color: #6c786e; line-height: 1.8; margin-top: .65rem; }
+.annual-read-link { display: flex; justify-content: space-between; font-size: .68rem; color: #8c754f; margin-top: auto; padding-top: 1.2rem; }
+.annual-memorial { background: #142e34; color: #f0e8d4; padding: 4rem 1.5rem 3rem; text-align: center; }
+.annual-memorial-mark { font-size: 2.4rem; color: #cdb78e; margin-bottom: 1.2rem; }
+.annual-memorial .annual-small { color: #bdaa86; }
+.annual-memorial h2 { font-size: 2.4rem; font-weight: 400; letter-spacing: .18em; margin-top: 1.2rem; }
+.annual-memorial-dates { font-family: Georgia, serif; font-size: .83rem; color: #a7b6ad; letter-spacing: .16em; margin-top: .9rem !important; }
+.annual-memorial .annual-prose { max-width: 40rem; margin: 2.3rem auto 0; color: #c9d0c5; font-size: .9rem; line-height: 2.15; }
+.annual-memorial .annual-prose p + p { margin-top: 1.1rem; }
+.annual-memorial .annual-prose a { color: #bcb393; font-size: .7rem; text-decoration-color: #61736b; }
+.annual-memorial-line { width: 2.5rem; height: 1px; background: #718278; margin: 2.4rem auto 1.8rem; }
+.annual-colophon { font-family: "Songti SC", "SimSun", serif; font-size: .87rem; line-height: 2.1; color: #b8c2b6; letter-spacing: .08em; }
+.annual-end { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 1.8rem; background: #10272d; color: #b5bdad; font-size: .67rem; }
+.annual-end > span { letter-spacing: .15em; color: #788e83; }
+.annual-end a:hover { color: #ead6ad; }
+
+@media (max-width: 1000px) {
+    .annual-award, .award-reverse { grid-template-columns: 40% minmax(0, 1fr); }
+    .award-reverse .annual-award-visual { grid-column: 1; }
+    .award-reverse .annual-award-copy { grid-column: 2; }
+    .annual-library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .annual-issue { padding-inline: 1.4rem; }
+    .annual-award-copy { padding: 1.75rem; }
+    .annual-prose { font-size: .92rem; }
+}
+@media (max-width: 700px) {
+    body:has(.annual-awards) .main-panel { top: 5.3rem !important; }
+    body:has(.annual-awards) #top-row { height: 4.7rem !important; }
+    .annual-awards { border-radius: .7rem; }
+    .annual-issue { padding: .85rem 1rem; font-size: .5rem; letter-spacing: .08em; }
+    .annual-title-row { padding: 1.45rem 1.35rem 1.65rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .annual-title-row h1 { font-size: 1.65rem; }
+    .annual-kicker { font-size: .7rem; }
+    .annual-byline { flex-direction: row; gap: 1.25rem; font-size: .62rem; }
+    .annual-nav { padding: .5rem; }
+    .annual-nav a { padding: .55rem .6rem; font-size: .65rem; }
+    .annual-intro, .annual-reflection { grid-template-columns: 1fr; gap: 1.7rem; padding-block: 2.5rem; }
+    .annual-editor-note { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .7rem; }
+    .annual-editor-note > .annual-small { grid-column: 1 / -1; }
+    .annual-editor-note h2 { margin: 0; font-size: 1.6rem; }
+    .annual-stat { margin: 0; gap: .55rem; padding-bottom: .3rem; }
+    .annual-stat strong { font-size: 2.8rem; }
+    .annual-stat span { font-size: .6rem; }
+    .annual-award-list { padding-inline: .85rem; }
+    .annual-award, .award-reverse { display: flex; flex-direction: column; margin-bottom: 1.4rem; }
+    .annual-award-visual, .award-feature .annual-award-visual, .award-character .annual-award-visual { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
+    .annual-award-copy, .award-feature .annual-award-copy { padding: 1.6rem 1.35rem; }
+    .annual-award-copy h2 { font-size: 1.65rem; }
+    .annual-award-number { font-size: 4rem; }
+    .annual-visual-caption { bottom: 1.15rem; left: 1.2rem; font-size: .5rem; }
+    .annual-award-copy .annual-prose { margin-top: 1.3rem; }
+    .annual-prose { font-size: 1.1rem; line-height: 1.95; }
+    .annual-reflection h2 { margin-top: .8rem; font-size: 1.65rem; }
+    .annual-section-heading { flex-direction: column; align-items: flex-start; }
+    .annual-library { padding-block: 2.4rem; }
+    .annual-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .annual-library-text { padding: .8rem; }
+    .annual-library-text h3 { font-size: .88rem; }
+    .annual-library-text p { font-size: .86rem; }
+    .annual-memorial { padding: 3rem 1.4rem 2.5rem; }
+    .annual-memorial h2 { font-size: 2rem; }
+    .annual-memorial .annual-prose { text-align: left; font-size: 1.05rem; }
+    .annual-memorial .annual-prose p:last-child { text-align: center; }
+    .annual-end { padding: 1.2rem; font-size: .62rem; }
+    .annual-end > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .annual-awards *, .annual-awards *::before, .annual-awards *::after { transition: none !important; scroll-behavior: auto !important; }
+}
