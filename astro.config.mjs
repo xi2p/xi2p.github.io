@@ -55,9 +55,12 @@ export default defineConfig({
 			updateBodyClass: false,
 			globalInstance: true,
 			// Full-page navigation keeps a feature's layout and chapter history together.
-			ignore: (targetUrl) =>
-				Boolean(document.querySelector(".annual-awards")) ||
-				/\/posts\/(?:galgame年度大赏|galgame%e5%b9%b4%e5%ba%a6%e5%a4%a7%e8%b5%8f)\//i.test(targetUrl),
+			ignore: (targetUrl) => {
+                const customPaths = JSON.parse(document.querySelector('meta[name="custom-post-paths"]')?.getAttribute("content") || "[]");
+                const target = decodeURI(new URL(targetUrl, document.baseURI).pathname).replace(/\/$/, "");
+                return Boolean(document.querySelector("[data-custom-post]")) ||
+                    customPaths.some((pathname) => decodeURI(pathname).replace(/\/$/, "") === target);
+            },
 		}),
 		icon({
 			include: {

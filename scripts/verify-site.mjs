@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { renderReadme } from "../dictation/scripts/render-readme.mjs";
 
 const root = process.cwd();
@@ -117,63 +118,24 @@ for (const card of cards) {
 	assert.equal(posts.size, expectedCount, `Incorrect count for ${categoryUrl}`);
 }
 
-// A review's reading shelf must match the published Galgame records from its year.
-for (const reviewUrl of allPosts) {
-	const reviewHtml = read(localFile(reviewUrl));
-	const review = main(reviewHtml);
-	if (!review.includes('class="annual-awards"')) continue;
-	const jsonLd = JSON.parse(
-		reviewHtml.match(
-			/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
-		)?.[1] || "{}",
-	);
-	const year = jsonLd.datePublished?.slice(0, 4);
-	assert.ok(year, "Annual review needs a publication year");
-	const expectedSources = [...allPosts].filter((postUrl) => {
-		const html = read(localFile(postUrl));
-		const metadata = JSON.parse(
-			html.match(
-				/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
-			)?.[1] || "{}",
-		);
-		return (
-			metadata.datePublished?.startsWith(year) &&
-			links(main(html)).includes("/categories/galgame/")
-		);
-	});
-	const shelf =
-		review.match(
-			/<div class="annual-library-grid">([\s\S]*?)<\/section>/,
-		)?.[1] || "";
-	assert.deepEqual(
-		new Set(links(shelf)),
-		new Set(expectedSources),
-		"Annual shelf must include all eligible posts and no other year or category",
-	);
-	assert.equal(
-		(review.match(/data-award="/g) || []).length,
-		6,
-		"Annual review needs six award sections",
-	);
-	for (const id of [
-		"favorite",
-		"comfort",
-		"music",
-		"character",
-		"story",
-		"art",
-		"year-library",
-		"in-memory",
-	]) {
-		assert.ok(
-			review.includes(`id="${id}"`),
-			`Missing annual navigation target: ${id}`,
-		);
+// Relative HTML images and stylesheets in custom posts must be published assets.
+for (const postUrl of allPosts) {
+	const html = read(localFile(postUrl));
+	if (!html.includes("data-custom-post")) continue;
+	const assets = [...html.matchAll(/<(?:img|link)\b[^>]*(?:src|href)="([^"]+)"[^>]*>/g)]
+		.map((match) => match[1])
+		.filter((asset) => asset.startsWith("/_astro/"));
+	assert.ok(assets.some((asset) => asset.endsWith(".css")), `Custom post needs its stylesheet: ${postUrl}`);
+	for (const asset of assets) {
+		assert.ok(existsSync(path.join(dist, decodeURIComponent(asset))), `Missing custom post asset: ${asset}`);
 	}
-	assert.ok(
-		review.includes("VISUAL ARTS 官方公告"),
-		"Memorial needs its official source",
-	);
+	assert.ok(!/<(?:img|link)\b[^>]*(?:src|href)="\.\//.test(html), `Unresolved custom post asset: ${postUrl}`);
+}
+
+// Each custom article may own its content checks alongside the article.
+for (const file of walk(path.join(root, "src/content/posts")).filter((file) => file.endsWith("_verify.mjs"))) {
+    const { default: verify } = await import(pathToFileURL(file).href);
+    await verify({ allPosts, localFile, read, main, links, dist, root });
 }
 
 let attachments = 0;

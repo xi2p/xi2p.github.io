@@ -4,6 +4,8 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import { getSortedPostsList } from "../utils/content-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
 import { profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
@@ -46,6 +48,9 @@ if (!banner || typeof banner !== "string" || banner.trim() === "") {
 banner = siteConfig.banner.src;
 
 const enableBanner = siteConfig.banner.enable;
+const customPostPaths = (await getSortedPostsList())
+	.filter((post) => post.data.presentation === "custom")
+	.map((post) => getPostUrlBySlug(post.slug));
 
 let pageTitle: string;
 if (title) {
@@ -81,6 +86,7 @@ const bannerOffset =
 		<title>{pageTitle}</title>
 
 		<meta charset="UTF-8" />
+		<meta name="custom-post-paths" content={JSON.stringify(customPostPaths)} />
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
 
