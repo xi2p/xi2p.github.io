@@ -11,9 +11,13 @@ src/
 │   ├── categories/                     # 首页分类卡片的标题、简介、封面和排序
 │   │   ├── galgame.md
 │   │   └── study.md
-│   └── posts/                          # 文章正文与配图
-│       └── japanese-beginner-notes/
-│           └── index.md
+│   └── posts/                          # 递归读取所有层级的文章
+│       ├── Galgame/                    # Galgame 文章及各自配图
+│       │   └── Galgame記録-ATRI/index.md
+│       ├── 学习资料/
+│       │   └── japanese-beginner-notes/index.md
+│       ├── 技术/                       # 技术文章（现为草稿）
+│       └── 草稿/                       # 其他草稿
 ├── assets/images/categories/           # 分类封面
 ├── components/
 │   ├── CardFrame.astro                 # 分类与文章共用的卡片外观
@@ -58,13 +62,21 @@ order: 30
 
 ## 新建文章
 
-运行：
+可以直接在 `src/content/posts/` 下任意层级新建目录和 `index.md`，不需要运行命令。例如：
 
-```powershell
-pnpm new-post my-new-post/index
+```text
+src/content/posts/Galgame/我的新文章/
+├── index.md
+└── cover.jpg
 ```
 
-编辑 `src/content/posts/my-new-post/index.md`：
+也可以使用原来的辅助命令：
+
+```powershell
+pnpm new-post Galgame/my-new-post/index
+```
+
+编辑 `src/content/posts/Galgame/my-new-post/index.md`：
 
 ```yaml
 ---
@@ -79,9 +91,15 @@ draft: false
 
 正文写在第二个 `---` 后。将 `category` 改为 `学习资料` 或你新建的分类名称，即可自动归类、更新首页数量和分类分页。
 
+**目录结构与网站分类互不绑定。** 可以使用 `Galgame/`、`学习资料/`、年份目录，或继续增加多层目录；框架会递归扫描。即使文章放在 `Galgame/2026/某篇笔记/index.md`，只要填写 `category: 学习资料`，网站上就属于“学习资料”。不要使用以 `_` 或 `.` 开头的文章或目录名，这些名称会被内容扫描忽略。
+
+文章网址沿用 Astro 的默认规则，根据相对于 `posts/` 的完整路径生成。例如 `Galgame/my-new-post/index.md` 对应 `/posts/galgame/my-new-post/`；移动或重命名目录会改变网址。站内文章列表、分类和 RSS 会自动使用新网址，原来的收藏或外链需要更新。
+
 `tags` 是可选字段，不写就没有标签。若需要标签，可以加 `tags: [游戏记录]`；分类仍由 `category` 决定。
 
 图片建议与文章放在一起，用 `![说明](./screenshot.jpg)` 引用。将 `draft` 改为 `true` 可隐藏正式文章。开发预览会显示草稿，正式构建会排除草稿及只有草稿的分类。
+
+移动文章时将整个文章目录连同配图一起移动，`./cover.jpg` 等目录内引用不需要更改；如果引用目录外的图片，例如 `../../../assets/...`，则需要按移动后的深度更新相对路径。PDF 使用 `/pdfs/...` 的站点路径，移动文章目录不影响它。
 
 ## 新增 PDF 文章
 
@@ -123,11 +141,11 @@ pnpm build
 pnpm verify
 ```
 
-`verify` 检查首页只有分类卡片、封面与数量齐全、文章归属正确、分类分页不串页、PDF 完整复制并有预览与下载入口，以及搜索、RSS、站点地图已生成。
+`verify` 检查分类卡片、文章归属、分类分页、PDF、搜索、RSS、站点地图以及现有项目功能。
 
 将修改提交并推送到 `master`，GitHub Actions 会执行上述三步并发布到 `https://xi2p.github.io/`。PR 到 `master` 或 `main` 会运行相同检查，不会发布。Pages 的来源保持 **GitHub Actions**。
 
-旧首页 `/2/`、`/3/`、`/4/` 会跳到对应的 Galgame 分类页。原文章地址及旧站重定向继续保留，旧的 `/archive/?category=...` 归档筛选链接也可使用。
+旧首页 `/2/`、`/3/`、`/4/` 会跳到对应的 Galgame 分类页。文章地址随文章目录结构变化，旧的 `/archive/?category=...` 归档筛选链接也可使用。
 
 ## 主题和 CI 的维护
 
