@@ -29,7 +29,7 @@ export default function verify({ allPosts, localFile, read, main, links }) {
 		});
 		const shelf =
 			review.match(
-				/<div class="annual-library-grid">([\s\S]*?)<\/section>/,
+				/<ol class="annual-record-list">([\s\S]*?)<\/ol>/,
 			)?.[1] || "";
 		assert.deepEqual(
 			new Set(links(shelf)),
@@ -39,7 +39,7 @@ export default function verify({ allPosts, localFile, read, main, links }) {
 		assert.equal(
 			(review.match(/data-award="/g) || []).length,
 			6,
-			"Annual review needs six award sections",
+			"Annual review needs six award results",
 		);
 		for (const id of [
 			"favorite",

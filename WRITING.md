@@ -103,11 +103,11 @@ draft: false
 
 ## 自定义专题与 2026 年度大赏
 
-2026 年度大赏的全部页面内容集中在 `src/content/posts/GalGame年度大赏/2026/`。`index.md` 包含文章元数据、全部 HTML 正文、装饰文案、配图引用和记录卡片；`style.css` 管理样式；`cover.webp` 与 `images/` 保存配图。封面源文件为同目录的 `cover.svg`，文字、图片和几何线条均可编辑，`_export-cover.mjs` 用于导出网页封面。编辑方法见同目录的 `_EDITING.md`，本篇的完整性检查也保存在该目录的 `_verify.mjs`。
+2026 年度大赏的全部页面内容集中在 `src/content/posts/GalGame年度大赏/2026/`。`index.md` 包含文章元数据、全部 HTML 正文、装饰文案、配图引用和记录列表；`style.css` 管理样式；`cover.webp` 与 `images/` 保存配图。封面源文件为同目录的 `cover.svg`，文字、原图和辅助线均可编辑，`_export-cover.mjs` 用于导出网页封面。编辑方法见同目录的 `_EDITING.md`，本轮资料查询与改稿依据保存在 `_DESIGN.md`，本篇的完整性检查也保存在该目录的 `_verify.mjs`。
 
 文章通过 `presentation: custom` 使用自定义正文布局。可以在 Markdown 中直接写 `<link rel="stylesheet" href="./style.css">` 和 `<img src="./images/example.webp">`；通用资源加载器会解析相对路径并发布 CSS、图片。HTML 区块中的段落、加粗和链接使用 `<p>`、`<strong>`、`<a>`，不依赖标题匹配或专属 Astro 组件。新增自定义专题可自由编写自己的 HTML/CSS，不必沿用 2026 年的结构。
 
-本篇的年度记录列表为文章内明确列出的快照，增加记录卡片时同时更新数量；`pnpm verify` 会执行文章自带的检查。普通文章继续使用原来的 Markdown 模板。自定义专题使用普通页面跳转，确保前进、后退和章节导航一致。
+本篇的年度记录列表为文章内明确列出的快照，增加记录时同时更新数量；`pnpm verify` 会执行文章自带的检查。普通文章继续使用原来的 Markdown 模板。自定义专题使用普通页面跳转，确保前进、后退和章节导航一致。
 
 ## 新增 PDF 文章
 
