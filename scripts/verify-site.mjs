@@ -118,6 +118,32 @@ for (const card of cards) {
 	assert.equal(posts.size, expectedCount, `Incorrect count for ${categoryUrl}`);
 }
 
+// No article may be emitted outside the public category lists.
+assert.deepEqual(
+	new Set(walk(path.join(dist, "posts")).filter((file) => file.endsWith("index.html"))),
+	new Set([...allPosts].map(localFile)),
+	"Built article pages must match the public posts",
+);
+const publicPostPaths = new Set([...allPosts].map(decodeURIComponent));
+const indexedPostPaths = (xml, tag) => new Set(
+	[...xml.matchAll(new RegExp(`<${tag}>([^<]+)</${tag}>`, "g"))]
+		.map((match) => decodeURIComponent(new URL(match[1]).pathname))
+		.filter((pathname) => pathname.startsWith("/posts/")),
+);
+assert.deepEqual(
+	indexedPostPaths(read(path.join(dist, "rss.xml")), "link"),
+	publicPostPaths,
+	"RSS must contain exactly the public posts",
+);
+assert.deepEqual(
+	indexedPostPaths(
+		walk(dist).filter((file) => /sitemap-\d+\.xml$/.test(file)).map(read).join(""),
+		"loc",
+	),
+	publicPostPaths,
+	"Sitemap must contain exactly the public posts",
+);
+
 // Relative HTML images and stylesheets in custom posts must be published assets.
 for (const postUrl of allPosts) {
 	const html = read(localFile(postUrl));

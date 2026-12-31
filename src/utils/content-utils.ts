@@ -1,12 +1,15 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import { getCategoryName, getCategoryUrl, getDir } from "@utils/url-utils.ts";
 import { siteConfig } from "../config";
+import { filterDraftPosts } from "./content-visibility";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const [posts, categories] = await Promise.all([
+		getCollection("posts"),
+		getCollection("categories"),
+	]);
+	const allBlogPosts = filterDraftPosts(posts, categories, !import.meta.env.PROD);
 
 	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = new Date(a.data.published);
@@ -19,13 +22,11 @@ async function getRawSortedPosts() {
 export async function getSortedPosts() {
 	const sorted = await getRawSortedPosts();
 
-	for (let i = 1; i < sorted.length; i++) {
-		sorted[i].data.nextSlug = sorted[i - 1].slug;
-		sorted[i].data.nextTitle = sorted[i - 1].data.title;
-	}
-	for (let i = 0; i < sorted.length - 1; i++) {
-		sorted[i].data.prevSlug = sorted[i + 1].slug;
-		sorted[i].data.prevTitle = sorted[i + 1].data.title;
+	for (let i = 0; i < sorted.length; i++) {
+		sorted[i].data.nextSlug = sorted[i - 1]?.slug ?? "";
+		sorted[i].data.nextTitle = sorted[i - 1]?.data.title ?? "";
+		sorted[i].data.prevSlug = sorted[i + 1]?.slug ?? "";
+		sorted[i].data.prevTitle = sorted[i + 1]?.data.title ?? "";
 	}
 
 	return sorted;
@@ -51,9 +52,7 @@ export type Tag = {
 };
 
 export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getRawSortedPosts();
 
 	const countMap: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {

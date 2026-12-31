@@ -27,6 +27,7 @@ const specCollection = defineCollection({
 const categoriesCollection = defineCollection({
 	schema: z.object({
 		name: z.string().trim().min(1),
+		draft: z.boolean().default(false),
 		title: z.string().min(1),
 		description: z.string(),
 		image: z.string().min(1),

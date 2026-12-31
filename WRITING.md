@@ -44,6 +44,7 @@ scripts/verify-site.mjs                  # 构建产物回归检查
 ```yaml
 ---
 name: 阅读
+draft: false
 title: 在书页之间停留
 description: 阅读记录、摘抄，以及读完之后的一点感想。
 image: ../../assets/images/categories/reading.jpg
@@ -56,6 +57,7 @@ order: 30
 - `description` 是卡片简介；`image` 是封面，相对于该分类 Markdown 文件。
 - 封面放到 `src/assets/images/categories/`，也可使用 `public/` 中以 `/` 开头的图片路径。
 - `order` 越小越靠前；默认 100。
+- `draft` 默认为 `false`。改为 `true` 后，正式站会隐藏整个分类及其中的全部文章，包括分类页、文章页、归档、搜索、RSS 和站点地图；`pnpm dev` 仍可预览。不需要删除分类文件。重新公开时改回 `false`，文章各自的 `draft` 仍然有效。
 - 分类按文章的 `category` 自动聚合，不使用 `tags`。没有已发布文章的分类不会出现在正式首页。
 - 仅给文章填写一个新 `category` 也能自动生成分类入口，暂用默认标题、简介和最新文章封面；要自定义完整外观，再添加上述分类文件。
 - 分类名忽略首尾空格和英文字母大小写。分类网址由名称生成，例如 `/categories/galgame/`、`/categories/学习资料/`；文件名不决定网址。分类名称中请避免 `/`、`?`、`#` 等 URL 分隔字符。
@@ -98,6 +100,8 @@ draft: false
 `tags` 是可选字段，不写就没有标签。若需要标签，可以加 `tags: [游戏记录]`；分类仍由 `category` 决定。
 
 图片建议与文章放在一起，用 `![说明](./screenshot.jpg)` 引用。将 `draft` 改为 `true` 可隐藏正式文章。开发预览会显示草稿，正式构建会排除草稿及只有草稿的分类。
+
+目前 `src/content/categories/galgame-awards.md` 和年度大赏文章均设为 `draft: true`。日后重新发布时，按需要分别修改这两个文件。
 
 移动文章时将整个文章目录连同配图一起移动，`./cover.jpg` 等目录内引用不需要更改；如果引用目录外的图片，例如 `../../../assets/...`，则需要按移动后的深度更新相对路径。PDF 使用 `/pdfs/...` 的站点路径，移动文章目录不影响它。
 

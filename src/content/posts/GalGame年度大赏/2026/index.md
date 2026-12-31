@@ -4,7 +4,7 @@ published: 2026-12-31
 description: 回看今年的 16 篇游玩记录。年度最喜欢是苍彼，角色票给有坂真白，再聊聊废萌、剧本、音乐和原画的选择。
 image: ./cover.webp
 category: GalGame年度大赏
-draft: false
+draft: true
 presentation: custom
 ---
 
